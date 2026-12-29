@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6b62">
+<title>Calculadora de Aposentadoria ACS/ACE | ACS na Prática</title>
+<style>
+:root{--green:#087f70;--deep:#07564f;--mint:#e8f7f3;--blue:#153d56;--ink:#18313a;--muted:#627780;--line:#dce9e6;--bg:#f3f8f7;--gold:#f2b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(130deg,#064e49,#087f70 62%,#159b85);color:white;padding:28px 18px 34px}
+.wrap{max-width:850px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid #ffffff66;border-radius:15px;display:grid;place-items:center;font-size:25px;background:#ffffff18}
+.kicker{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.82;font-weight:800}.brandname{font-size:15px;font-weight:800}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.1;margin:25px 0 9px}.hero p{margin:0;max-width:650px;color:#e0f5ef;line-height:1.5}
+main{padding:22px 14px 50px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 auto 15px;max-width:850px;box-shadow:0 5px 20px #154b4010}
+.card h2{font-size:18px;margin:0 0 5px;color:var(--blue)}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:750;color:#31515a}input,select{width:100%;padding:12px 11px;border:1px solid #cbdcd8;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15px;min-height:45px}input:focus,select:focus{outline:3px solid #087f7022;border-color:var(--green)}.hint{font-size:11px;color:var(--muted);line-height:1.4}
+.inline{display:flex;gap:8px}.inline>*{flex:1;min-width:0}
+button{border:0;border-radius:12px;padding:14px 18px;background:var(--green);color:white;font-weight:800;font-size:15px;cursor:pointer;width:100%;margin-top:17px}button:hover{background:var(--deep)}
+.result{display:none}.result.show{display:block}.resultTop{background:linear-gradient(135deg,#e7f7f2,#f3fbf8);border:1px solid #cce9df;border-radius:15px;padding:18px;margin-bottom:14px}.resultTop .tag{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:850;color:var(--green)}.date{font-size:clamp(25px,5vw,34px);font-weight:900;color:var(--deep);margin:7px 0}.bigline{font-size:14px;color:#42615f;line-height:1.5}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{border:1px solid var(--line);border-radius:13px;padding:13px}.metric strong{display:block;font-size:20px;color:var(--blue)}.metric span{font-size:12px;color:var(--muted)}
+.status{padding:13px;border-radius:12px;background:#fff8e9;border:1px solid #f3dfb5;color:#72521b;font-size:13px;line-height:1.5;margin-top:12px}.ok{background:#eaf8f0;border-color:#ccebd8;color:#17613b}
+.rule{border-top:1px solid var(--line);padding:13px 0;font-size:13px;line-height:1.55}.rule b{color:var(--blue)}.rule:first-child{border:0}.smallprint{font-size:11px;color:var(--muted);line-height:1.55}.footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 20px 25px}.footer b{color:var(--green)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:16px}.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+ <div class="brand"><div class="logo">＋</div><div><div class="kicker">Informação que fortalece quem cuida</div><div class="brandname">ACS NA PRÁTICA · @acsnapratica</div></div></div>
+ <h1>Calculadora de Aposentadoria<br>ACS e ACE</h1>
+ <p>Descubra uma estimativa de quando poderá preencher os requisitos da EC 140/2026. Preencha seus dados e compare as regras aplicáveis ao seu regime.</p>
+</div></header>
+<main>
+<section class="card">
+ <h2>1. Identificação previdenciária</h2><p class="sub">As respostas abaixo definem quais regras serão simuladas.</p>
+ <div class="grid">
+  <div class="field"><label for="category">Você é</label><select id="category"><option value="ACS">Agente Comunitário de Saúde (ACS)</option><option value="ACE">Agente de Combate às Endemias (ACE)</option></select></div>
+  <div class="field"><label for="sex">Sexo considerado na regra</label><select id="sex"><option value="F">Feminino</option><option value="M">Masculino</option></select></div>
+  <div class="field"><label for="birth">Data de nascimento</label><input id="birth" type="date" required></div>
+  <div class="field"><label for="regime">Regime previdenciário atual</label><select id="regime"><option value="RGPS">INSS – RGPS</option><option value="RPPS">Regime Próprio – RPPS</option></select></div>
+  <div class="field full"><label for="start">Data de início na atividade de ACS/ACE</label><input id="start" type="date" required><span class="hint">Informe a data de início efetivo na função, não apenas a data do último contrato.</span></div>
+  <div class="field" id="effectiveBox" style="display:none"><label for="effective">Ingressou em cargo efetivo até 16/10/2026?</label><select id="effective"><option value="yes">Sim</option><option value="no">Não / tenho dúvida</option></select></div>
+ </div>
+</section>
+<section class="card">
+ <h2>2. Seus tempos previdenciários</h2><p class="sub">Informe o tempo já reconhecido/documentado até hoje. Se tiver períodos concomitantes, não os some duas vezes.</p>
+ <div class="field full"><label>Tempo total de contribuição (todos os vínculos)</label><div class="inline"><input id="cy" type="number" min="0" max="60" placeholder="Anos" value="0"><input id="cm" type="number" min="0" max="11" placeholder="Meses" value="0"><input id="cd" type="number" min="0" max="30" placeholder="Dias" value="0"></div></div>
+ <div class="field full" style="margin-top:14px"><label>Tempo de efetivo exercício como ACS/ACE</label><div class="inline"><input id="ay" type="number" min="0" max="60" placeholder="Anos" value="0"><input id="am" type="number" min="0" max="11" placeholder="Meses" value="0"><input id="ad" type="number" min="0" max="30" placeholder="Dias" value="0"></div><span class="hint">Considere afastamentos legalmente computáveis, conforme documentação e legislação aplicável.</span></div>
+ <div class="field full" style="margin-top:14px"><label for="mandate">Teve afastamento por mandato classista ou readaptação por acidente/doença do trabalho?</label><select id="mandate"><option value="no">Não</option><option value="yes">Sim – período pode ser computável, sujeito à comprovação</option></select></div>
+ <button id="calculate">Calcular minha previsão</button>
+</section>
+<section class="card result" id="result" aria-live="polite">
+ <h2>Resultado da simulação</h2><p class="sub" id="basis"></p>
+ <div id="resultContent"></div>
+ <button type="button" id="print">Imprimir / salvar resultado em PDF</button>
+</section>
+<section class="card">
+ <h2>Entenda as regras consideradas</h2>
+ <div class="rule"><b>RGPS – art. 6º:</b> regra de transição para quem já estava na atividade na data de publicação da EC. Exige 25 anos de contribuição e de efetivo exercício, com idade mínima progressiva por período. O excesso simultâneo de tempo pode reduzir a idade mínima em até cinco anos.</div>
+ <div class="rule"><b>RGPS – art. 7º:</b> regra alternativa com idade de 60 anos (mulher) ou 63 (homem), 15 anos de contribuição, 10 anos na atividade e 83/86 pontos, respectivamente.</div>
+ <div class="rule"><b>RPPS – arts. 3º e 4º:</b> regras de transição para os agentes abrangidos pelo texto constitucional. O art. 3º prevê idade progressiva e 25 anos de contribuição/atividade; o art. 4º prevê idade, tempo mínimo e pontuação.</div>
+ <p class="smallprint">Para quem ingressou após 16/10/2026, a ferramenta considera a regra permanente de 57 anos (mulher) ou 60 anos (homem), com 25 anos de contribuição e atividade. Para quem já estava na atividade, compara as regras de transição aplicáveis. A simulação considera a EC 140/2026 e os dados informados pelo usuário. Não substitui análise do INSS, do RPPS, do CNIS, da CTC ou de documentos funcionais. A aplicação de cada regra depende do enquadramento jurídico, da comprovação dos períodos e de regulamentação/atos administrativos pertinentes. O cálculo não estima o valor do benefício.</p>
+</section>
+</main>
+<div class="footer">Desenvolvido para <b>ACS na Prática · @acsnapratica</b><br>Ferramenta informativa independente.</div>
+<script>
+const $=id=>document.getElementById(id);
+const DAY=86400000, TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const EC=new Date(2026,9,16);
+function dateVal(id){let v=$(id).value;if(!v)return null;let [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}
+function daysBetween(a,b){return Math.max(0,Math.floor((b-a)/DAY))}
+function durationDays(prefix){let y=+$(`${prefix}y`).value||0,m=+$(`${prefix}m`).value||0,d=+$(`${prefix}d`).value||0;return y*365.2425+m*30.436875+d}
+function plusYears(date,n){let d=new Date(date);let day=d.getDate();d.setDate(1);d.setFullYear(d.getFullYear()+n);let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d}
+function fmtDate(d){return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}
+function ageDays(b,d){return daysBetween(b,d)}
+function yearsDays(n){return n/365.2425}
+function fmtDuration(n){n=Math.max(0,Math.floor(n));let y=Math.floor(n/365.2425);let rem=n-y*365.2425;let m=Math.floor(rem/30.436875);let d=Math.floor(rem-m*30.436875);return `${y} anos, ${m} meses e ${d} dias`}
+function ageThreshold(date,sex){let y=date.getFullYear();let base;if(y<=2030)base=sex==='F'?50:52;else if(y<=2035)base=sex==='F'?52:54;else if(y<=2040)base=sex==='F'?54:56;else base=sex==='F'?57:60;return base}
+function findDate(test){let d=new Date(TODAY);for(let i=0;i<365.2425*75;i++){if(test(d))return d;d.setDate(d.getDate()+1)}return null}
+function metric(label,value){return `<div class="metric"><strong>${value}</strong><span>${label}</span></div>`}
+function calculate(){
+ const birth=dateVal('birth'),start=dateVal('start'),regime=$('regime').value,sex=$('sex').value;
+ if(!birth||!start||birth>TODAY||start>TODAY){alert('Informe datas válidas de nascimento e início da atividade.');return}
+ if(start<birth){alert('A data de início da atividade não pode ser anterior ao nascimento.');return}
+ const c0=durationDays('c'),a0=durationDays('a');
+ if(c0<=0||a0<=0){alert('Informe os tempos de contribuição e de atividade.');return}
+ const cStart=c0,aStart=a0,preEC=start<=EC;
+ const isEffective=$('effective').value==='yes';
+ if(regime==='RPPS'&&preEC&&!isEffective){showNo('Para as regras de transição dos arts. 3º e 4º, é necessário confirmar o enquadramento no RPPS e a condição de ingresso em cargo efetivo ou admissão em virtude da EC. Se houver vínculo temporário, indireto ou precário abrangido pelo art. 12, a regularização funcional precisa ser analisada pelo ente público.');return}
+ let candidates=[];
+ if(!preEC){
+   const ageMin=sex==='F'?57:60;
+   const d=findDate(d=>{
+     let e=daysBetween(TODAY,d),c=cStart+e,a=aStart+e;
+     return c>=25*365.2425&&a>=25*365.2425&&ageDays(birth,d)>=ageMin*365.2425;
+   });
+   if(d)candidates.push({name:'Regra permanente – EC 140/2026',date:d,detail:`Idade mínima de ${ageMin} anos e 25 anos de contribuição e de efetivo exercício na atividade (art. 201, § 8º-A, para RGPS; art. 40, § 5º-A, para RPPS).`});
+ } else {
+   const art=regime==='RGPS'?6:3;
+   const d=findDate(d=>{
+     let elapsed=daysBetween(TODAY,d),c=cStart+elapsed,a=aStart+elapsed;
+     if(c<25*365.2425||a<25*365.2425)return false;
+     let excess=Math.floor(Math.min(c,a)/365.2425)-25;
+     let reduction=Math.min(5,Math.max(0,excess));
+     let ageMin=ageThreshold(d,sex)-reduction;
+     return ageDays(birth,d)>=ageMin*365.2425;
+   });
+   if(d)candidates.push({name:`Art. ${art} – idade progressiva e 25 anos`,date:d,detail:'25 anos de contribuição e 25 anos de efetivo exercício; idade progressiva conforme o ano, com redução pelo excesso simultâneo de tempo (máximo de 5 anos).'});
+   const artPoints=regime==='RGPS'?7:4;
+   const minAge=(sex==='F'?60:63),minC=15,minA=10,points=sex==='F'?83:86;
+   const d2=findDate(d=>{
+     let e=daysBetween(TODAY,d),c=cStart+e,a=aStart+e,age=ageDays(birth,d);
+     return age>=minAge*365.2425&&c>=minC*365.2425&&a>=minA*365.2425&&(age+c)/365.2425>=points;
+   });
+   if(d2)candidates.push({name:`Art. ${artPoints} – regra por pontos`,date:d2,detail:`Idade mínima de ${minAge} anos, 15 anos de contribuição, 10 anos na atividade e ${points} pontos (idade + contribuição).`});
+ }
+ candidates.sort((x,y)=>x.date-y.date);
+ const elapsed=daysBetween(TODAY,TODAY);
+ const cNow=cStart,aNow=aStart,ageNow=yearsDays(ageDays(birth,TODAY));
+ let best=candidates[0];
+ let html=`<div class="resultTop"><div class="tag">Previsão mais próxima pelas regras simuladas</div><div class="date">${best?fmtDate(best.date):'Não identificada'}</div><div class="bigline">${best?'Estimativa de quando todos os requisitos desta regra poderão estar preenchidos.':'Não foi possível identificar uma data com os dados informados.'}</div></div>`;
+ html+=`<div class="metrics">${metric('Idade atual',`${ageNow.toFixed(1).replace('.',',')} anos`)}${metric('Contribuição informada',fmtDuration(cNow))}${metric('Atividade ACS/ACE informada',fmtDuration(aNow))}${metric('Tempo estimado até a previsão',best?fmtDuration(daysBetween(TODAY,best.date)):'—')}</div>`;
+ html+=`<div class="status ${best&&best.date<=TODAY?'ok':''}">${best&&best.date<=TODAY?'Pelos dados informados, os requisitos desta regra já podem estar preenchidos.':'A data é uma projeção: pressupõe continuidade de contribuição e exercício da atividade, sem interrupções ou alterações nos períodos reconhecidos.'}</div>`;
+ html+=`<h3 style="font-size:15px;margin:18px 0 6px">Regras avaliadas</h3>`;
+ candidates.forEach(c=>{html+=`<div class="rule"><b>${c.name}</b><br>Previsão: <b>${fmtDate(c.date)}</b><br>${c.detail}</div>`});
+ if(!candidates.length)html+='<div class="rule">Os requisitos não foram alcançados dentro do horizonte projetado. Confira os tempos informados e a regra aplicável.</div>';
+ html+=`<p class="smallprint">Tempo informado até ${fmtDate(TODAY)}. A projeção soma dias futuros aos tempos atuais. A contagem oficial pode variar por critérios de arredondamento, períodos concomitantes, afastamentos, averbações e validação documental.</p>`;
+ $('basis').textContent=`Regime: ${regime} · Categoria: ${$('category').value} · EC 140/2026`;
+ $('resultContent').innerHTML=html;$('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth'});
+}
+function showNo(msg){$('basis').textContent='Enquadramento não confirmado';$('resultContent').innerHTML=`<div class="status">${msg}</div>`;$('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth'})}
+$('regime').addEventListener('change',()=>{$('effectiveBox').style.display=$('regime').value==='RPPS'?'flex':'none'});
+$('calculate').addEventListener('click',calculate);$('print').addEventListener('click',()=>window.print());
+</script>
+<style>@media print{header{padding:12px}.card{box-shadow:none;break-inside:avoid}button{display:none}body{background:#fff}.result{display:block!important}}</style>
+</body></html>
